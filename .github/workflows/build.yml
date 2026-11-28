@@ -1,4 +1,4 @@
-name: Build KurdiKeyboard and deploy Vercel from ZIP - NATIVE FIREBASE REST V9 - REPEAT VOICE FIX
+name: Build KurdiKeyboard and deploy Vercel from ZIP - NATIVE FIREBASE REST V9.1 - STABILITY AND PERFORMANCE
 
 on:
   push:
@@ -40,8 +40,8 @@ jobs:
       - name: Verify diagnostic ZIP version
         working-directory: ${{ github.workspace }}
         run: |
-          echo 'NATIVE FIREBASE REST V9 - REPEAT VOICE FIX'
-          echo '4872c9003145f28dde06bbd1e316843d8c5281ce131fdc4284114bb55c506e91  project.zip' | sha256sum -c -
+          echo 'NATIVE FIREBASE REST V9.1 - STABILITY AND PERFORMANCE'
+          echo 'dbb58c21ce1683e3fe267156e85f572942d84db3016690cfc01561db50c1976a  project.zip' | sha256sum -c -
 
       - name: Extract and validate project.zip
         working-directory: ${{ github.workspace }}
@@ -106,6 +106,12 @@ jobs:
           java -cp /tmp/ime-test io.kurdikebord.app.ImeLargeTextTest
           javac -encoding UTF-8 -d /tmp/ime-test android-ime/NativeBackupCrypto.java tests/NativeBackupCryptoTest.java
           java -cp /tmp/ime-test io.kurdikebord.app.NativeBackupCryptoTest
+
+      - name: Test V9.1 bounded performance counters
+        run: |
+          mkdir -p /tmp/ime-test
+          javac -encoding UTF-8 -d /tmp/ime-test android-ime/ImePerformance.java tests/ImePerformanceTest.java
+          java -cp /tmp/ime-test io.kurdikebord.app.ImePerformanceTest
 
       - name: Test V9 automatic voice routing and fast space cursor
         run: |
