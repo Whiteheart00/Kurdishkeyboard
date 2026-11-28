@@ -1,4 +1,4 @@
-name: Build KurdiKeyboard and deploy Vercel from ZIP - NATIVE FIREBASE REST V9.1 - STABILITY AND PERFORMANCE
+name: Build KurdiKeyboard and deploy Vercel from ZIP - NATIVE FIREBASE REST V9.1.1 - DEEP OPTIMIZATION
 
 on:
   push:
@@ -40,8 +40,8 @@ jobs:
       - name: Verify diagnostic ZIP version
         working-directory: ${{ github.workspace }}
         run: |
-          echo 'NATIVE FIREBASE REST V9.1 - STABILITY AND PERFORMANCE'
-          echo 'dbb58c21ce1683e3fe267156e85f572942d84db3016690cfc01561db50c1976a  project.zip' | sha256sum -c -
+          echo 'NATIVE FIREBASE REST V9.1.1 - DEEP OPTIMIZATION'
+          echo 'c9aa460d5eff5ce81e47e1d7b9baac4a58b46b03c706f26303f53e6f36196307  project.zip' | sha256sum -c -
 
       - name: Extract and validate project.zip
         working-directory: ${{ github.workspace }}
@@ -112,6 +112,13 @@ jobs:
           mkdir -p /tmp/ime-test
           javac -encoding UTF-8 -d /tmp/ime-test android-ime/ImePerformance.java tests/ImePerformanceTest.java
           java -cp /tmp/ime-test io.kurdikebord.app.ImePerformanceTest
+
+      - name: Test V9.1.1 idle workers and safe diagnostics
+        run: |
+          mkdir -p /tmp/ime-test
+          javac -encoding UTF-8 -d /tmp/ime-test android-ime/ImeRuntimePolicy.java tests/ImeRuntimePolicyTest.java
+          java -cp /tmp/ime-test io.kurdikebord.app.ImeRuntimePolicyTest
+          python3 tests/test-v911-lifecycle.py
 
       - name: Test V9 automatic voice routing and fast space cursor
         run: |
