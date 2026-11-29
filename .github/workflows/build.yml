@@ -1,4 +1,4 @@
-name: Build KurdiKeyboard and deploy Vercel from ZIP - NATIVE FIREBASE REST V9.1.1 - DEEP OPTIMIZATION
+name: Build KurdiKeyboard and deploy Vercel from ZIP - NATIVE FIREBASE REST V9.1.1 - LANGUAGE PERSISTENCE FIX
 
 on:
   push:
@@ -40,8 +40,8 @@ jobs:
       - name: Verify diagnostic ZIP version
         working-directory: ${{ github.workspace }}
         run: |
-          echo 'NATIVE FIREBASE REST V9.1.1 - DEEP OPTIMIZATION'
-          echo 'c9aa460d5eff5ce81e47e1d7b9baac4a58b46b03c706f26303f53e6f36196307  project.zip' | sha256sum -c -
+          echo 'NATIVE FIREBASE REST V9.1.1 - LANGUAGE PERSISTENCE FIX'
+          echo '49a07bff4d13b44db6a94f9bbf73e4362e4b61044033b77ee9e4666bca2036d2  project.zip' | sha256sum -c -
 
       - name: Extract and validate project.zip
         working-directory: ${{ github.workspace }}
@@ -119,6 +119,13 @@ jobs:
           javac -encoding UTF-8 -d /tmp/ime-test android-ime/ImeRuntimePolicy.java tests/ImeRuntimePolicyTest.java
           java -cp /tmp/ime-test io.kurdikebord.app.ImeRuntimePolicyTest
           python3 tests/test-v911-lifecycle.py
+
+      - name: Test saved keyboard language across editor sessions
+        run: |
+          mkdir -p /tmp/ime-test
+          javac -encoding UTF-8 -d /tmp/ime-test android-ime/ImeLanguageSelection.java tests/ImeLanguageSelectionTest.java
+          java -cp /tmp/ime-test io.kurdikebord.app.ImeLanguageSelectionTest
+          python3 tests/test-language-persistence.py
 
       - name: Test V9 automatic voice routing and fast space cursor
         run: |
