@@ -1,4 +1,4 @@
-name: Build KurdiKeyboard and deploy Vercel from ZIP - NATIVE FIREBASE REST V9.1.1 - LANGUAGE PERSISTENCE FIX
+name: Build KurdiKeyboard and deploy Vercel from ZIP - NATIVE FIREBASE REST V9.1.3 - TERMINAL COMPATIBILITY
 
 on:
   push:
@@ -40,8 +40,8 @@ jobs:
       - name: Verify diagnostic ZIP version
         working-directory: ${{ github.workspace }}
         run: |
-          echo 'NATIVE FIREBASE REST V9.1.1 - LANGUAGE PERSISTENCE FIX'
-          echo '49a07bff4d13b44db6a94f9bbf73e4362e4b61044033b77ee9e4666bca2036d2  project.zip' | sha256sum -c -
+          echo 'NATIVE FIREBASE REST V9.1.3 - TERMINAL COMPATIBILITY'
+          echo '6b953c6a058337b0c8568363db8e0b6ef453e0e638e9071b41716f41bfee25cf  project.zip' | sha256sum -c -
 
       - name: Extract and validate project.zip
         working-directory: ${{ github.workspace }}
@@ -112,6 +112,20 @@ jobs:
           mkdir -p /tmp/ime-test
           javac -encoding UTF-8 -d /tmp/ime-test android-ime/ImePerformance.java tests/ImePerformanceTest.java
           java -cp /tmp/ime-test io.kurdikebord.app.ImePerformanceTest
+
+      - name: Test V9.1.3 terminal input routing
+        run: |
+          mkdir -p /tmp/ime-test
+          javac -encoding UTF-8 -d /tmp/ime-test android-ime/ImeTerminalInput.java tests/ImeTerminalInputTest.java
+          java -cp /tmp/ime-test io.kurdikebord.app.ImeTerminalInputTest
+          python3 tests/test-v913-terminal.py
+
+      - name: Test V9.1.2 startup and clipboard fast paths
+        run: |
+          mkdir -p /tmp/ime-test
+          javac -encoding UTF-8 -d /tmp/ime-test android-ime/ImeStartupPolicy.java tests/ImeStartupPolicyTest.java
+          java -cp /tmp/ime-test io.kurdikebord.app.ImeStartupPolicyTest
+          python3 tests/test-v912-startup.py
 
       - name: Test V9.1.1 idle workers and safe diagnostics
         run: |
