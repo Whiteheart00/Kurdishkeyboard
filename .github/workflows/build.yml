@@ -245,7 +245,7 @@ jobs:
           fi
           font_dir="$(mktemp -d)"
           trap 'rm -rf "$font_dir"' EXIT
-          gh release download latest-apk --repo Whiteheart00/Kurdishkeyboard --pattern 'Facebook15.0.ttf' --dir "$font_dir"
+          gh release download noto-emoji-v1 --repo Whiteheart00/Kurdishkeyboard --pattern 'Facebook15.0.ttf' --dir "$font_dir"
           python3 -m venv "$font_dir/venv"
           "$font_dir/venv/bin/python" -m pip install --disable-pip-version-check 'Pillow>=11,<13' 'fonttools>=4.55,<5'
           "$font_dir/venv/bin/python" scripts/prepare-facebook-font.py "$font_dir/Facebook15.0.ttf" --authorized
