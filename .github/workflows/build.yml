@@ -41,7 +41,7 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           echo 'NATIVE FIREBASE REST V9.1.3 - TERMINAL AND TRANSLATION DIAGNOSTICS - RELEASE ASSETS'
-          echo '4a54ab23c0e9f83f807bce4fb67c4c62e01dcb29af6a111333b0ea08bcbc03b5  project.zip' | sha256sum -c -
+          echo '28e0ea28912ca0c26034e37d6f6b4994998244225478f893c26f6d3d848639ad  project.zip' | sha256sum -c -
 
       - name: Extract and validate project.zip
         working-directory: ${{ github.workspace }}
@@ -171,6 +171,12 @@ jobs:
           mkdir -p /tmp/ime-test
           javac -encoding UTF-8 -d /tmp/ime-test android-ime/ImeScreenProfile.java tests/ImeScreenProfileTest.java
           java -cp /tmp/ime-test io.kurdikebord.app.ImeScreenProfileTest
+
+      - name: Test quick keys for terminals, email and web-address fields
+        run: |
+          mkdir -p /tmp/ime-test
+          javac -encoding UTF-8 -d /tmp/ime-test android-ime/ImeQuickKeys.java tests/ImeQuickKeysTest.java
+          java -cp /tmp/ime-test io.kurdikebord.app.ImeQuickKeysTest
 
       - name: Test V9 automatic voice routing and fast space cursor
         run: |
