@@ -41,7 +41,7 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           echo 'NATIVE FIREBASE REST V9.1.3 - TERMINAL AND TRANSLATION DIAGNOSTICS - RELEASE ASSETS'
-          echo '72b525ff9f860971f936a6438aabaa4d83785688cf953fff0af884ec8bff5b93  project.zip' | sha256sum -c -
+          echo '57d7a038663e8a12eda43c40566cccf08dc0fe770c6f43cbd75882440a8aad7c  project.zip' | sha256sum -c -
 
       - name: Extract and validate project.zip
         working-directory: ${{ github.workspace }}
@@ -183,6 +183,12 @@ jobs:
           mkdir -p /tmp/ime-test
           javac -encoding UTF-8 -d /tmp/ime-test android-ime/ImeUndoHistory.java tests/ImeUndoHistoryTest.java
           java -cp /tmp/ime-test io.kurdikebord.app.ImeUndoHistoryTest
+
+      - name: Test cursor stays inside the text field
+        run: |
+          mkdir -p /tmp/ime-test
+          javac -encoding UTF-8 -d /tmp/ime-test android-ime/ImeCursorBounds.java tests/ImeCursorBoundsTest.java
+          java -cp /tmp/ime-test io.kurdikebord.app.ImeCursorBoundsTest
 
       - name: Test custom bottom row
         run: |
