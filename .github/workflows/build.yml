@@ -41,7 +41,7 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           echo 'NATIVE FIREBASE REST V9.1.3 - TERMINAL AND TRANSLATION DIAGNOSTICS - RELEASE ASSETS'
-          echo 'eb7a790d89615ea7ca528c1f251b6645bc7457bb2399b68c2fb0f250932978da  project.zip' | sha256sum -c -
+          echo '06af7d206497b881821ac365c25b099fbd85ce51409d833fe5fed0f9a9c28d0e  project.zip' | sha256sum -c -
 
       - name: Extract and validate project.zip
         working-directory: ${{ github.workspace }}
